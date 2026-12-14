@@ -75,13 +75,18 @@ There is no single key for 0 dB: full power takes a typed value.
 |---|---|---|---|
 | RC8DAT-8G-95 | 8 | 0–95 dB | 0.25 dB |
 
+**Pull requests with other models are welcome**, as long as you have tried the
+model on real hardware.
+
 A device reports its model and channel count, but not its maximum or step, so
 those live in [`mcatt/models.toml`](mcatt/models.toml). To add a model:
 
 1. Run `mcatt probe`. It prints an entry with the channel count and the
    maximum, found by briefly driving channel 1 to full attenuation.
 2. Fill in `step` from the datasheet.
-3. Add the entry to `models.toml`, try it on the hardware, open a pull request.
+3. Add the entry to `models.toml` and check that `set` and the panel work on
+   your device.
+4. Open a pull request.
 
 An unlisted model reads fine and writes once you pass both limits:
 `mcatt --max 90 --step 0.25 set 1 30`.
