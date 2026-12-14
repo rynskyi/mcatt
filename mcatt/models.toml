@@ -1,0 +1,8 @@
+# Supported models: the limits a device cannot report over its API.
+# `mcatt probe` drafts an entry; `step` always comes from the datasheet.
+# Add a model only after trying it on the hardware.
+
+["RC8DAT-8G-95"]
+channels = 8
+max = 95.0   # [dB]
+step = 0.25  # [dB]
